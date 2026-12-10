@@ -2416,7 +2416,7 @@ function titleScreen(){
   showUI(`<div class="panel title"><div class="logo"><span>SUPER</span><span>FANO</span></div>
   <button class="btn" data-act="solo">${ico('solo')}SOLO</button><br><button class="btn purple" data-act="duo">${ico('duo')}DUO</button><br><button class="btn red" data-act="wardrobe">${ico('shirt')}WARDROBE</button><br><button class="btn dark" data-act="guide">${ico('help')}HOW TO PLAY</button>
   <div class="small" style="display:flex;justify-content:center;gap:14px;align-items:center">${ico('star','#ffd84a')} ${t.st} &nbsp; ${ico('levels','#8ad0ff')} ${t.lv}</div>
-  <div class="row-btns"><button class="btn small dark" data-act="mute">${ico('sound',save.mute?'#6a6488':'#fff')}${save.mute?'SOUND OFF':'SOUND ON'}</button></div></div>`,true);
+  <div class="row-btns"><button class="btn small dark" data-act="mute">${ico('sound',save.mute?'#6a6488':'#fff')}${save.mute?'SOUND OFF':'SOUND ON'}</button><button class="btn small dark" data-act="resetAsk">${ico('restart','#ff8a8a')}RESET ALL</button></div></div>`,true);
 }
 function levelSelect(mode){
   scene='select';game=null;touchVisible(false);playMusic('title');
@@ -2704,6 +2704,9 @@ const ACTS={
   duo:()=>duoMenu(),
   wardrobe:()=>wardrobe(),
   title:()=>titleScreen(),
+  resetAsk:()=>{showUI(panel('RESET ALL?',`<div class="small" style="line-height:1.8">This deletes ALL progress on this device:<br>levels, stars, unlocks, your name and look.<br><span style="color:#ff8a8a">It can't be undone!</span></div>
+    <button class="btn" data-act="title">${ico('back')}NO, KEEP IT</button><br><button class="btn red" data-act="resetYes">${ico('restart')}YES, DELETE</button>`),true);},
+  resetYes:()=>{try{localStorage.removeItem(SKEY);}catch(e){}location.reload();},
   mute:()=>{save.mute=!save.mute;persist();applyVolumes();titleScreen();},
   music:()=>{save.music=!save.music;persist();applyVolumes();titleScreen();},
   muteP:()=>{save.mute=!save.mute;persist();applyVolumes();togglePause(true);},
